@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ <style>
+        body{
+            background-image: linear-gradient(135deg,lightblue,purple);
+        }
+        .externalDiv{
+            width: 500px;
+            padding: 20px;
+            background: linear-gradient(235deg,lightcyan,lightblue);
+            border: none;
+            margin: auto;
+            margin-top: 25px;
+            border-radius: 15px;
+        }
+        .externalDiv:hover{
+            box-shadow: 5px 5px 10px 2px rgba(0, 200, 255);
+        }
+        .input-group input, .input-group select{
+            margin-top: 10px;
+            width: 100%;
+            border: none;
+            padding: 10px 0px;
+            border-radius: 10px;
+        }
+        .input-group label{
+            display: block;
+        }
+        .radioButton, .checkBox{
+            margin: 20px 0px;
+        }
+        .radioButton label, .radioButton input, .checkBox label{
+            margin-left: 30px;
+            font-size: 16px;
+            font-style: italic;
+        }
+        label{
+            font-weight: normal;
+            font-family: Helvetica, sans-serif;
+            font-size: 21px;
+        }
+        #rlabel,#chlabel{
+            font-weight: normal;
+            font-family: Helvetica, sans-serif;
+            font-size: 21px;
+        }
+        h1{
+            text-align: center;
+            margin: 5px 0px;
+        }
+        .file-upload{
+            margin: 10px 0px;
+        }
+        .file-upload input{
+            margin-left: 15px;
+        }
+        input:required,select:required{
+            outline: 1px solid red;
+        }
+        input:valid,select:valid{
+            outline: 2px solid green;
+        }
+        input[type="radio"]:valid,input[type="checkbox"]:valid{
+            outline: none;
+        }
+        input[type="radio"]:checked + label,
+        input[type="checkbox"]:checked+label{
+            color: green;
+        }
+        input:enabled,select:enabled{
+            color: #808080;
+            background-color: #EBEBE4;
+        }
+        input:hover,select:hover{
+            background-color: lightgoldenrodyellow;
+        }
+        #submit-button{
+            width: 100%;
+            padding: 10px 0px;
+            background-color: blue;
+            color: white;
+            margin-top: 10px;
+            border-radius: 10px;
+            transition: all 0.25s;
+        }
+        #submit-button:hover{
+            transform: scale(1.05);
+            background-color: lightblue;
+            color: black;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .input-group input::placeholder{
+            text-align: center;
+            font-family: "lucida calligraphy", sans-serif;
+        }
+    </style>
+<body>
+    <div class="externalDiv">
+        <h1>Apply Job</h1>
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" required>
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="someone@gmail.com" required>
+        </div>
+        <div class="input-group">
+            <label>Phone</label>
+            <input type="tel" pattern="[0-9]{10}" required>
+        </div>
+        <div class="input-group">
+            <label>Nationality</label>
+            <input type="text" required>
+        </div>
+        <div class="radioButton">
+            <label id="rlabel">Gender</label>
+            <input id="male" type="radio" name="gender">
+            <label for="male">Male</label>
+            <input id="female" type="radio" name="gender">
+            <label for="female">Female</label>
+        </div>
+        <div class="checkBox">
+            <label id="chlabel">Interests</label>
+            <input id="wd" type="checkbox">
+            <label for="wd">Web Development</label>
+            <input id="ai" type="checkbox">
+            <label for="ai">AI</label>
+            <input id="network" type="checkbox">
+            <label for="network">Networking</label>
+        </div>
+        <div class="input-group">
+            <label>Qualification</label>
+            <select required>
+                <option value="" selected disabled>Select Qualification</option>
+                <option>phd</option>
+                <option>MSC/MA</option>
+                <option>BSC/BA</option>
+                <option>diploma</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Experience</label>
+            <input type="number" required>
+        </div>
+        <div class="input-group">
+            <label>BSC/BA point</label>
+            <input type="number" max="4" min="2" required>
+        </div>
+        <div class="input-group">
+            <label>Research Grade</label>
+            <select required>
+                <option value="" selected disabled>Select Research Grade</option>
+                <option>Excellent</option>
+                <option>Very Good</option>
+                <option>Good</option>
+                <option>Satisfactory</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Stream and field</label>
+            <select required>
+                <option value="" selected disabled> Select Field</option>
+            <optgroup>
+                <option>Electrical Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Bioengineering</option>
+            </optgroup>
+            <optgroup label="business">
+                <option>Accounting</option>
+                <option>Business Administration</option>
+                <option>Enterpreneurship</option>
+            </optgroup>
+            <optgroup label="ICT">
+                <option>Software Engineering</option>
+                <option disabled>Data Science</option>
+                <option>Artificial Intelligence</option>
+            </optgroup>
+            </select>
+        </div>
+        <div class="file-upload">
+            <label>Upload file</label>
+            <input type="file">
+        </div>
+        <div>
+            <button id="submit-button">Register</button>
+        </div>
+    </div>
+</body>
+</html>
